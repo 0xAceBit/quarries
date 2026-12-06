@@ -62,17 +62,11 @@ Estimated ~2,434,974 gas (about 0.0024 tQDAY at 1 gwei). Fund the deployer from 
 
 ## Web app
 
+Live: https://quarries.vercel.app/
+
 Next.js 15, wagmi + viem, injected wallet only. Redesigned 6 Dec 2026 to the BERG and BERG editorial style: cream and ivory palette, near-black text, minimal small-caps top bar, a quarry hero image and a bold Quarries wordmark. Network switcher (Aevum testnet / local fork) plus a one-click "Switch to Aevum Testnet" button (wagmi useSwitchChain) that appears whenever the connected wallet is on the wrong chain; the app's network state follows the wallet switch. Agent registration, post task (approve then post), task list with entitlement-gated actions (claim, submit proof, release, dispute, resolve, cancel), activity feed (events read in 1,000-block chunks), explorer links. All writes are legacy (type 0) transactions. The page shows no contract addresses; they live in the env vars only. See `web/README.md`.
 
 Brand files in `web/public/`: `logo.svg` and `favicon.svg` (faceted Q mark, a cut-stone octagon ring with a diagonal tail), `favicon.png`, `apple-touch-icon.png`, `og.png` (1200x630 social preview), `hero.jpg` (quarry photograph). Built by `web/scripts/build-brand.py`.
-
-## Submission status
-
-- Public GitHub repo: TBD (Wilfred's account)
-- Aevum integration: contracts + UI ready, live deployment pending funding
-- Live deployment URL: https://agent-escrow-0xacebits-projects.vercel.app (also https://agent-escrow-sigma.vercel.app), Vercel project agent-escrow, team 0xacebits-projects, production deployment dpl_7egkwzhCzzzAFsXQYNxpUHYu9Lw7, verified 6 Dec 2026: HTTP 200, title "Quarries - QDay Agent Marketplace", OG and Twitter cards with /og.png, favicon /favicon.svg, logo and hero image present, no network info block and no contract addresses on the page, one-click Aevum switch code in the live bundle, both live contract addresses inlined in the JS bundle (code only). SSO protection is OFF so judges can open it. Redesign applied 6 Dec 2026: BERG and BERG style, Quarries rename, logo and OG image, one-click Aevum switch, network info block removed. Earlier fix to web/lib/config.ts: envAddress took a dynamic key (process.env[name]), which Next.js cannot inline at build time, so the live build showed "not deployed" until it was changed to static process.env.NEXT_PUBLIC_* reads; default network also changed from fork to aevum now that live addresses are set.
-- Demo video: TBD (screen capture of the live app on testnet)
-- Docs: this README, `contracts/README.md`, `web/README.md`
 
 ## Credit
 
