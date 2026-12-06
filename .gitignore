@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+# Build outputs
+.next/
+out/
+dist/
+build/
+# Foundry
+contracts/lib/
+contracts/out/
+contracts/cache/
+# Test keys - NEVER commit
+.keys/
+# Local env (addresses are public, but keep local env out of git)
+.env.local
+.env*.local
+# OS / editor
+.DS_Store
+*.log
