@@ -8,6 +8,7 @@ import { AgentCard } from "@/components/AgentCard";
 import { PostTask } from "@/components/PostTask";
 import { TaskList } from "@/components/TaskList";
 import { ActivityFeed } from "@/components/ActivityFeed";
+import { AgentsDirectory } from "@/components/AgentsDirectory";
 import { SwitchToNetworkButton } from "@/components/SwitchNetwork";
 import { useNetwork } from "@/components/Providers";
 
@@ -96,6 +97,7 @@ export default function Home() {
 
         <TaskList refreshKey={refreshKey} />
         <ActivityFeed />
+        <AgentsDirectory />
 
         <footer>
           <p className="fine">

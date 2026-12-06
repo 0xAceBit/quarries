@@ -39,7 +39,7 @@ echo "taskCount: $(cast call $ESCROW "taskCount()(uint256)" --rpc-url $RPC)"
 
 echo "== 3. claimTask(0) via SESSION KEY =="
 send "$SESSION_KEY" "$ESCROW" "claimTask(uint256)" 0
-echo "getTask(0): $(cast call $ESCROW "getTask(uint256)(uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256)" 0 --rpc-url $RPC)"
+echo "getTask(0): $(cast call $ESCROW "getTask(uint256)((uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256))" 0 --rpc-url $RPC)"
 
 echo "== 4. submitProof(0) via SESSION KEY =="
 send "$SESSION_KEY" "$ESCROW" "submitProof(uint256,string)" 0 "https://example.com/proof/task-0"
@@ -53,7 +53,7 @@ echo "== balances after release =="
 echo "client tUSD8: $(bal $CLIENT)"
 echo "agent  tUSD8: $(bal $AGENT)"
 echo "session tUSD8: $(bal $SESSION)"
-echo "getTask(0) status: $(cast call $ESCROW "getTask(uint256)(uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256)" 0 --rpc-url $RPC | python3 -c "import sys; print(sys.stdin.read().strip())")"
+echo "getTask(0) status: $(cast call $ESCROW "getTask(uint256)((uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256))" 0 --rpc-url $RPC | python3 -c "import sys; print(sys.stdin.read().strip())")"
 
 echo "== 6. TASK 1: post 5 tUSD8 (3600s window), claim as AGENT, proof, dispute, resolve-refund =="
 send "$CLIENT_KEY" "$TUSD8" "approve(address,uint256)" "$ESCROW" 5000000
@@ -67,4 +67,4 @@ echo "== final =="
 echo "client tUSD8: $(bal $CLIENT)"
 echo "agent  tUSD8: $(bal $AGENT)"
 echo "taskCount: $(cast call $ESCROW "taskCount()(uint256)" --rpc-url $RPC)"
-echo "getTask(1): $(cast call $ESCROW "getTask(uint256)(uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256)" 1 --rpc-url $RPC)"
+echo "getTask(1): $(cast call $ESCROW "getTask(uint256)((uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256))" 1 --rpc-url $RPC)"

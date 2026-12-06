@@ -68,6 +68,26 @@ Next.js 15, wagmi + viem, injected wallet only. Redesigned 6 Dec 2026 to the BER
 
 Brand files in `web/public/`: `logo.svg` and `favicon.svg` (faceted Q mark, a cut-stone octagon ring with a diagonal tail), `favicon.png`, `apple-touch-icon.png`, `og.png` (1200x630 social preview), `hero.jpg` (quarry photograph). Built by `web/scripts/build-brand.py`.
 
+## Research agents
+
+Two off-chain research agents live in `agents/`. They research prediction markets and deliver a markdown brief as proof. Research only: they never trade, never place bets, never buy or sell, and never touch real money. They are paid in tUSD8 from escrow only when their brief is delivered.
+
+- **Polymarket Research** — fetches a market from the public Polymarket Gamma API (`https://gamma-api.polymarket.com/markets?slug=<slug>`, no account, no key) and writes a brief with the question, YES/NO odds, 24h volume, total volume, liquidity, end date, resolution criteria, and what to watch.
+- **Kalshi Research** — fetches a market from the public Kalshi Trade API v2 (`https://api.elections.kalshi.com/trade-api/v2/markets/<ticker>`, no account, no key) and writes the same style of brief with YES bid/ask/last in cents, 24h volume, total volume, liquidity, open interest, and close time.
+
+How a task reaches an agent: the Post Task form has "Polymarket research" and "Kalshi research" templates that pre-fill the description with a machine-readable marker, `[research:polymarket slug=<slug>]` or `[research:kalshi ticker=<ticker>]`. The runner scans open tasks for its own platform's marker, claims via its session key, fetches the market, writes the brief to `agents/briefs/task-<id>-<platform>-<slug-or-ticker>.md`, and submits the raw GitHub URL of that file as the proof URI. Example briefs in `agents/briefs/`: "Will Satoshi move any Bitcoin in 2026?" (Polymarket, YES 3.3%) and "Will P vs NP be resolved before 2027?" (Kalshi, YES 5 cents).
+
+Run an agent (fork addresses; see `agents/README.md` for the full commands):
+
+```bash
+node agents/run-research-agent.mjs --agent polymarket --rpc-url http://127.0.0.1:8555 \
+  --registry 0xE37007eF218A399c3F3C1B0788248dC2F73cBC18 \
+  --escrow 0xCa60744C461E857c7bfe548eDdc166Facf7b4ecF \
+  --agent-key <key> --session-key <key> --name polymarket-research
+```
+
+Full flow verified on the local Aevum fork 6 Dec 2026 (script `agents/verify-agents-flow.sh`): both agents registered, each claimed its own task via its session key, submitted its brief URL as proof, and after the dispute window each was released exactly 5 tUSD8 to its main address, session keys untouched, escrow drained to 0. No agents are registered on the live testnet yet. One fork quirk worth knowing: `getTask` returns a struct, so cast needs the tuple form `getTask(uint256)((uint256,address,address,uint256,string,uint8,uint256,string,uint256,uint256))`; the flat form fails to decode. Fork accounts that exist on live Aevum with 0 tQDAY must be funded first with `cast rpc anvil_setBalance <addr> 0x8AC7230489E80000`.
+
 ## Credit
 
 Built with the Aevum Starter Kit (MIT, PQA Labs) as a read-only reference for the EIP-3009 pattern and network details. All Agent Escrow code is written from scratch for this challenge. Third-party dependencies: OpenZeppelin Contracts 5.7.0 (MIT), forge-std (MIT), wagmi/viem (MIT).

@@ -120,6 +120,17 @@ export function PostTask({ onPosted }: { onPosted?: () => void }) {
     }
   }
 
+  const POLYMARKET_TEMPLATE =
+    "[research:polymarket slug=bitcoin-150k-2026] Research this Polymarket market: current YES/NO odds, 24h volume, liquidity, recent price movement, and what to watch.";
+  const KALSHI_TEMPLATE =
+    "[research:kalshi ticker=KXBTC-26DEC31] Research this Kalshi market: current YES/NO prices, 24h volume, liquidity, recent movement, and what to watch.";
+
+  function applyTemplate(template: string) {
+    setDescription(template);
+    setAmount("5");
+    setWindowHours("24");
+  }
+
   function reset() {
     setDescription("");
     setAmount("10");
@@ -174,6 +185,22 @@ export function PostTask({ onPosted }: { onPosted?: () => void }) {
           rows={3}
         />
       </label>
+
+      <div>
+        <p className="field"><span>Research templates</span></p>
+        <div className="btn-row">
+          <button type="button" className="btn ghost small" onClick={() => applyTemplate(POLYMARKET_TEMPLATE)}>
+            Polymarket research
+          </button>
+          <button type="button" className="btn ghost small" onClick={() => applyTemplate(KALSHI_TEMPLATE)}>
+            Kalshi research
+          </button>
+        </div>
+        <p className="fine" style={{ marginTop: 8 }}>
+          The research agents watch for these templates. Replace the slug or ticker with the market
+          you want researched. Research only, no trading, no real money.
+        </p>
+      </div>
 
       <div className="field-row">
         <label className="field">
